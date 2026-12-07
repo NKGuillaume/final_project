@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Yahoo Finance Quote</title>
+    </head>
+
+    <body>
+        <main>
+            <h1>Stock quote</h1>
+            <form action="/" method="get">
+                <label for="symbol">Ticker symbol</label>
+                <input id="symbol" name="symbol" type="text" value="<%= symbol %>" maxlength="20" required>
+                <button type="submit">Get quote</button>
+            </form>
+
+            <% if (error) { %>
+                <p role="alert"><%= error %></p>
+            <% } else if (quote) { %>
+                <h2><%= quote.name %> (<%= symbol %>)</h2>
+                <dl>
+                    <dt>Price</dt>
+                    <dd><%= quote.price === null ? 'Unavailable' : [quote.currency, quote.price].filter(Boolean).join(' ') %></dd>
+                    <dt>Change</dt>
+                    <dd><%= quote.change === null ? 'Unavailable' : [quote.currency, quote.change].filter(Boolean).join(' ') %>
+                        (<%= quote.changePercent === null ? 'Unavailable' : `${quote.changePercent}%` %>)</dd>
+                    <dt>Day range</dt>
+                    <dd><%= quote.dayLow === null ? 'Unavailable' : quote.dayLow %> –
+                        <%= quote.dayHigh === null ? 'Unavailable' : quote.dayHigh %> <%= quote.currency || '' %></dd>
+                    <% if (quote.marketTime) { %>
+                        <dt>Market time</dt>
+                        <dd><%= quote.marketTime %></dd>
+                    <% } %>
+                </dl>
+            <% } %>
+
+            <p><small>This app uses an unofficial Yahoo Finance client. Quotes may be delayed or unavailable; this page is for informational purposes only.</small></p>
+        </main>
+    </body>
+</html>
