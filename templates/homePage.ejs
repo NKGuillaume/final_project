@@ -26,7 +26,7 @@
                     <dd><%= quote.change === null ? 'Unavailable' : [quote.currency, quote.change].filter(Boolean).join(' ') %>
                         (<%= quote.changePercent === null ? 'Unavailable' : `${quote.changePercent}%` %>)</dd>
                     <dt>Day range</dt>
-                    <dd><%= quote.dayLow === null ? 'Unavailable' : quote.dayLow %> –
+                    <dd><%= quote.dayLow === null ? 'Unavailable' : quote.dayLow %> 
                         <%= quote.dayHigh === null ? 'Unavailable' : quote.dayHigh %> <%= quote.currency || '' %></dd>
                     <% if (quote.marketTime) { %>
                         <dt>Market time</dt>
