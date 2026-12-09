@@ -1,14 +1,56 @@
 const express = require('express');
 const YahooFinance = require('yahoo-finance2').default;
 const path = require('node:path');
+const bodyParser = require('body-parser');
+const session = require('express-session');
+const MongoStore = require('connect-mongo').MongoStore;
+
+require('dotenv').config({ path: path.resolve(__dirname, '.env'), quiet: true });
+
+const databaseName = 'CMSC335DB';
+const mongoUri = process.env.MONGO_CONNECTION_STRING;
+const sessionSecret = process.env.SESSION_SECRET;
+
+if (!mongoUri) {
+    throw new Error('MONGO_CONNECTION_STRING is required.');
+}
+
+if (!sessionSecret) {
+    throw new Error('SESSION_SECRET is required.');
+}
 
 const app = express();
 const yahooFinance = new YahooFinance();
 const defaultSymbol = 'AAPL';
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 7003;
 
+app.use(bodyParser.urlencoded({ extended: false }));
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'templates'));
+app.use(session({
+    secret: sessionSecret,
+    resave: false,
+    saveUninitialized: false,
+    store: MongoStore.create({
+        mongoUrl: mongoUri,
+        dbName: databaseName
+    }),
+    cookie: {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax'
+    }
+}));
+
+app.use('/', require('./routes/auth'));
+
+app.get('/dashboard', (req, res) => {
+    if (!req.session.userId) {
+        return res.redirect('/login');
+    }
+
+    return res.render('dashboard', { username: req.session.username });
+});
 
 app.get('/', async (req, res) => {
     const rawSymbol = req.query.symbol;
