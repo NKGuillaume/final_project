@@ -74,12 +74,15 @@
     const form = document.getElementById('auth-form');
     const title = document.getElementById('form-title');
     const submitBtn = document.getElementById('submit-btn');
+    const password = document.getElementById('password');
     const toggleText = document.getElementById('toggle-text');
     const toggleBtn = document.getElementById('toggle-btn');
 
     toggleBtn.addEventListener('click', () => {
       isRegister = !isRegister;
       form.action = isRegister ? '/register' : '/login';
+      password.minLength = isRegister ? 8 : 1;
+      password.autocomplete = isRegister ? 'new-password' : 'current-password';
       title.textContent = isRegister ? 'Create Account' : 'Sign In';
       submitBtn.textContent = isRegister ? 'Create Account' : 'Sign In';
       toggleText.textContent = isRegister
