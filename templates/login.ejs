@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <main class="auth-wrapper">
+    <section class="card auth-card">
+      <h1 id="form-title">
+        <%= mode === 'register' ? 'Create Account' : 'Sign In' %>
+      </h1>
+
+      <% if (error) { %>
+        <div class="alert alert-error"><%= error %></div>
+      <% } %>
+
+      <form
+        id="auth-form"
+        action="<%= mode === 'register' ? '/register' : '/login' %>"
+        method="POST"
+      >
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            required
+            minlength="3"
+            autocomplete="username"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            required
+            minlength="6"
+            autocomplete="current-password"
+          />
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn btn-primary btn-full">
+          <%= mode === 'register' ? 'Create Account' : 'Sign In' %>
+        </button>
+      </form>
+
+      <p class="auth-toggle">
+        <span id="toggle-text">
+          <%= mode === 'register' ? 'Already have an account?' : "Don't have an account?" %>
+        </span>
+        <button type="button" id="toggle-btn" class="link-btn">
+          <%= mode === 'register' ? 'Sign In' : 'Create Account' %>
+        </button>
+      </p>
+    </section>
+  </main>
+
+  <script>
+    let isRegister = "<%= mode %>" === "register";
+    const form = document.getElementById('auth-form');
+    const title = document.getElementById('form-title');
+    const submitBtn = document.getElementById('submit-btn');
+    const toggleText = document.getElementById('toggle-text');
+    const toggleBtn = document.getElementById('toggle-btn');
+
+    toggleBtn.addEventListener('click', () => {
+      isRegister = !isRegister;
+      form.action = isRegister ? '/register' : '/login';
+      title.textContent = isRegister ? 'Create Account' : 'Sign In';
+      submitBtn.textContent = isRegister ? 'Create Account' : 'Sign In';
+      toggleText.textContent = isRegister
+        ? 'Already have an account?'
+        : "Don't have an account?";
+      toggleBtn.textContent = isRegister ? 'Sign In' : 'Create Account';
+    });
+  </script>
+</body>
+</html>
