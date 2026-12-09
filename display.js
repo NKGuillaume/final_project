@@ -11,6 +11,7 @@ const databaseName = 'CMSC335DB';
 const mongoUri = process.env.MONGO_CONNECTION_STRING;
 const sessionSecret = process.env.SESSION_SECRET;
 
+// Require database and session settings before starting the server.
 if (!mongoUri) {
     throw new Error('MONGO_CONNECTION_STRING is required.');
 }
@@ -24,6 +25,7 @@ const yahooFinance = new YahooFinance();
 const defaultSymbol = 'AAPL';
 const port = process.env.PORT || 7003;
 
+// Parse form submissions and keep sessions in MongoDB across server restarts.
 app.use(bodyParser.urlencoded({ extended: false }));
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'templates'));
@@ -42,8 +44,10 @@ app.use(session({
     }
 }));
 
+// Mount the login, registration, and logout routes.
 app.use('/', require('./routes/auth'));
 
+// Only signed-in users can view the dashboard.
 app.get('/dashboard', (req, res) => {
     if (!req.session.userId) {
         return res.redirect('/login');
@@ -52,6 +56,7 @@ app.get('/dashboard', (req, res) => {
     return res.render('dashboard', { username: req.session.username });
 });
 
+// Look up a stock quote and render the stock summary page.
 app.get('/', async (req, res) => {
     const rawSymbol = req.query.symbol;
     const symbol = rawSymbol === undefined

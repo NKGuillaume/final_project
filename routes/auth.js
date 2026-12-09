@@ -12,6 +12,7 @@ const client = new MongoClient(process.env.MONGO_CONNECTION_STRING, {
 const scryptAsync = promisify(scrypt);
 let users;
 
+// Connect to the users collection once and prevent duplicate usernames.
 async function getUsers() {
     if (!users) {
         await client.connect();
@@ -23,12 +24,14 @@ async function getUsers() {
     return users;
 }
 
+// Store a salted password hash instead of the original password.
 async function hashPassword(password) {
     const salt = randomBytes(16).toString("hex");
     const hash = await scryptAsync(password, salt, 64);
     return `${salt}:${hash.toString("hex")}`;
 }
 
+// Compare a login password with the saved hash without a timing leak.
 async function passwordMatches(password, storedHash) {
     const [salt, savedHash] = storedHash.split(":");
     const hash = await scryptAsync(password, salt, 64);
@@ -36,10 +39,12 @@ async function passwordMatches(password, storedHash) {
     return saved.length === hash.length && timingSafeEqual(saved, hash);
 }
 
+// Render the same form for login and registration, with any validation error.
 function showLogin(res, mode, error, status = 200) {
     return res.status(status).render("login", { mode, error });
 }
 
+// Create a fresh session after successful login or registration.
 function startSession(req, user) {
     return new Promise((resolve, reject) => {
         req.session.regenerate((error) => {
@@ -52,10 +57,12 @@ function startSession(req, user) {
     });
 }
 
+// Show the sign-in form.
 router.get("/login", (req, res) => {
     res.render("login", { mode: "login", error: null });
 });
 
+// Check the submitted credentials and start a session if they match.
 router.post("/login", async (req, res) => {
     const username = typeof req.body.username === "string"
         ? req.body.username.trim().toLowerCase()
@@ -82,10 +89,12 @@ router.post("/login", async (req, res) => {
     }
 });
 
+// Show the account creation form.
 router.get("/register", (req, res) => {
     res.render("login", { mode: "register", error: null });
 });
 
+// Create an account with a unique username and hashed password.
 router.post("/register", async (req, res) => {
     const username = typeof req.body.username === "string"
         ? req.body.username.trim().toLowerCase()
@@ -118,6 +127,7 @@ router.post("/register", async (req, res) => {
     }
 });
 
+// End the current session and return to the sign-in page.
 router.post("/logout", (req, res) => {
     req.session.destroy((error) => {
         if (error) {
