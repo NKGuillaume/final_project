@@ -17,7 +17,7 @@ You need **Node.js 22 or newer** (check with `node -v`) and a MongoDB Atlas conn
 3. Create a file named `.env` in the `final_project` folder with these two lines. Use your own Atlas database user and password. Never commit this file; it is already in `.gitignore`.
 
    ```
-   MONGO_URI="mongodb+srv://YOUR_USER:YOUR_PASSWORD@cluster0.hfa7ekw.mongodb.net/"
+   MONGO_URI="mongodb+srv://YOUR_USER:YOUR_PASSWORD@YOUR_CLUSTER.mongodb.net/"
    PORT=3000
    ```
 
