@@ -1,0 +1,26 @@
+<%- include('partials/header', { title: 'Stock Portfolio' }) %>
+        <h1>Stock Portfolio</h1>
+        <p>Start with $1,000, buy real stocks at today's prices, and log in later to see how much you gained or lost.</p>
+
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+
+        <section>
+            <h2>Create Portfolio</h2>
+            <form action="/portfolio/create" method="post">
+                <label>Username: <input type="text" name="username" required></label>
+                <label>Password: <input type="password" name="password" required></label>
+                <input type="submit" value="Create Portfolio">
+            </form>
+        </section>
+
+        <section>
+            <h2>Log In</h2>
+            <form action="/portfolio/login" method="post">
+                <label>Username: <input type="text" name="username" required></label>
+                <label>Password: <input type="password" name="password" required></label>
+                <input type="submit" value="Log In">
+            </form>
+        </section>
+<%- include('partials/footer') %>

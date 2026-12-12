@@ -1,0 +1,26 @@
+<%- include('partials/header', { title: 'Purchase Confirmation' }) %>
+        <h1>Purchase Confirmed</h1>
+        <p><strong>Username:</strong> <%= user.username %></p>
+
+        <% let totalSpent = 0; %>
+        <table>
+            <tr><th>Stock</th><th>Shares</th><th>Price Paid</th><th>Cost</th></tr>
+            <% user.holdings.forEach(h => { %>
+                <% const cost = h.shares * h.purchasePrice; totalSpent += cost; %>
+                <tr>
+                    <td><%= h.symbol %></td>
+                    <td><%= h.shares %></td>
+                    <td>$<%= h.purchasePrice.toFixed(2) %></td>
+                    <td>$<%= cost.toFixed(2) %></td>
+                </tr>
+            <% }); %>
+        </table>
+        <p><strong>Total spent:</strong> $<%= totalSpent.toFixed(2) %></p>
+        <p><strong>Cash remaining:</strong> $<%= user.cash.toFixed(2) %></p>
+
+        <form action="/portfolio/buyMore" method="post">
+            <input type="hidden" name="username" value="<%= user.username %>">
+            <input type="hidden" name="token" value="<%= user.token %>">
+            <input type="submit" value="Buy Another Stock">
+        </form>
+<%- include('partials/footer') %>

@@ -1,0 +1,35 @@
+<%- include('partials/header', { title: 'Your Portfolio' }) %>
+        <h1><%= user.username %>'s Portfolio</h1>
+
+        <% const sign = n => n >= 0 ? 'gain' : 'loss'; %>
+        <% if (rows.length === 0) { %>
+            <p>You have not bought any stocks yet.</p>
+        <% } else { %>
+            <table>
+                <tr><th>Stock</th><th>Shares</th><th>Purchase Price</th><th>Current Price</th><th>Gain / Loss</th></tr>
+                <% rows.forEach(row => { %>
+                    <tr>
+                        <td><%= row.symbol %></td>
+                        <td><%= row.shares %></td>
+                        <td>$<%= row.purchasePrice.toFixed(2) %></td>
+                        <td><%= row.currentPrice === null ? 'Unavailable' : '$' + row.currentPrice.toFixed(2) %></td>
+                        <% if (row.gain === null) { %>
+                            <td>Unavailable</td>
+                        <% } else { %>
+                            <td class="<%= sign(row.gain) %>"><%= row.gain < 0 ? "-" : "" %>$<%= Math.abs(row.gain).toFixed(2) %></td>
+                        <% } %>
+                    </tr>
+                <% }); %>
+            </table>
+            <% if (missingPrices) { %>
+                <p class="error">Some current prices could not be loaded; those stocks are counted at the price paid.</p>
+            <% } %>
+        <% } %>
+
+        <h2>Summary</h2>
+        <p><strong>Total invested:</strong> $<%= invested.toFixed(2) %></p>
+        <p><strong>Current value:</strong> $<%= value.toFixed(2) %></p>
+        <p><strong>Overall gain / loss:</strong>
+            <span class="<%= sign(gain) %>"><%= gain < 0 ? "-" : "" %>$<%= Math.abs(gain).toFixed(2) %> (<%= gainPercent.toFixed(2) %>%)</span></p>
+        <p><strong>Cash left over:</strong> $<%= user.cash.toFixed(2) %></p>
+<%- include('partials/footer') %>

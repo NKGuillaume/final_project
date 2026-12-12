@@ -1,0 +1,95 @@
+body {
+    margin: 0;
+    font-family: 'Noto Sans', sans-serif;
+    font-size: 16px;
+    background-color: #f4f6f8;
+    color: #1f2933;
+}
+
+nav {
+    background-color: #1f3a5f;
+    padding: 12px 24px;
+}
+
+.home-button {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.home-button:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+h1 {
+    font-size: 28px;
+    color: #1f3a5f;
+}
+
+section {
+    background-color: #ffffff;
+    padding: 16px 24px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"] {
+    font-size: 16px;
+    padding: 6px 8px;
+}
+
+input[type="submit"] {
+    font-size: 16px;
+    padding: 8px 16px;
+    background-color: #1f3a5f;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+table {
+    border-collapse: collapse;
+    background-color: #ffffff;
+    margin: 16px 0;
+}
+
+th, td {
+    border: 1px solid #cbd2d9;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #e4e7eb;
+}
+
+.error {
+    color: #b42318;
+}
+
+.gain {
+    color: #1a7f37;
+    font-weight: 700;
+}
+
+.loss {
+    color: #b42318;
+    font-weight: 700;
+}

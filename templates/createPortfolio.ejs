@@ -1,0 +1,24 @@
+<%- include('partials/header', { title: 'Buy Stocks' }) %>
+        <h1>Buy Stocks, <%= user.username %></h1>
+        <p><strong>Cash available:</strong> $<%= user.cash.toFixed(2) %></p>
+
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+        <% if (matches.length > 0) { %>
+            <table>
+                <tr><th>Ticker</th><th>Company</th></tr>
+                <% matches.forEach(match => { %>
+                    <tr><td><%= match.symbol %></td><td><%= match.name %></td></tr>
+                <% }); %>
+            </table>
+        <% } %>
+
+        <form action="/portfolio/buy" method="post">
+            <input type="hidden" name="username" value="<%= user.username %>">
+            <input type="hidden" name="token" value="<%= user.token %>">
+            <label>Ticker symbol (or company name): <input type="text" name="symbol" required></label>
+            <label>Number of shares: <input type="number" name="shares" min="0.01" step="0.01" required></label>
+            <input type="submit" value="Buy">
+        </form>
+<%- include('partials/footer') %>
