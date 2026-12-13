@@ -1,0 +1,248 @@
+/* Stock Portfolio: styled like an engraved stock certificate.
+   Google Fonts: Spectral for headings, Public Sans for text and numbers. */
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Spectral:wght@500;600&display=swap');
+
+:root {
+    --paper: #eef2ef;      /* page background, cool grey-green */
+    --sheet: #fbfcfa;      /* the certificate itself */
+    --ink: #1d3f4a;        /* engraving ink: headings, borders, buttons */
+    --text: #1f2a2c;       /* body text */
+    --muted: #5b6b6d;
+    --rule: #a9bcb8;
+    --gain: #17703f;
+    --loss: #b3261e;
+    --seal: #c99a2e;       /* gold, used only for keyboard focus */
+}
+
+html {
+    font-size: 100%;
+}
+
+body {
+    margin: 0;
+    background-color: var(--paper);
+    /* faint guilloche rings, like the corner of a printed certificate */
+    background-image:
+        repeating-radial-gradient(circle at 0 0, transparent 0 14px, rgba(29, 63, 74, 0.045) 14px 15px),
+        repeating-radial-gradient(circle at 100% 100%, transparent 0 14px, rgba(29, 63, 74, 0.045) 14px 15px);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: 'Public Sans', system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+}
+
+/* ---------- Top bar ---------- */
+
+nav,
+main {
+    box-sizing: border-box;
+    width: calc(100% - 2.5rem);
+    max-width: 54rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+nav {
+    padding-top: 1.25rem;
+}
+
+.home-button {
+    color: var(--ink);
+    font-family: 'Spectral', Georgia, serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+}
+
+.home-button:hover {
+    border-bottom-color: var(--ink);
+}
+
+/* ---------- The certificate ---------- */
+
+main {
+    margin-top: 1.25rem;
+    margin-bottom: 3rem;
+    padding: clamp(1.5rem, 5vw, 3.25rem);
+    background-color: var(--sheet);
+    border: 4px double var(--ink);
+    /* second, thinner frame outside the double rule */
+    box-shadow: 0 0 0 7px var(--sheet), 0 0 0 8px var(--rule);
+}
+
+h1, h2 {
+    color: var(--ink);
+    font-family: 'Spectral', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+h1 {
+    margin: 0 0 0.75rem;
+    font-size: 2.5rem;
+    letter-spacing: -0.01em;
+}
+
+h2 {
+    margin: 2rem 0 0.75rem;
+    font-size: 1.5rem;
+}
+
+p {
+    max-width: 38rem;
+    margin: 0 0 0.75rem;
+}
+
+strong {
+    font-weight: 600;
+}
+
+/* ---------- Home page: sign up and log in side by side ---------- */
+
+.forms {
+    display: grid;
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.forms section {
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+}
+
+.forms h2 {
+    margin-top: 0;
+}
+
+@media (min-width: 44rem) {
+    .forms {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ---------- Forms ---------- */
+
+form {
+    margin: 1rem 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 1rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"] {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 22rem;
+    margin-top: 0.35rem;
+    padding: 0.6rem 0.75rem;
+    background-color: #ffffff;
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+}
+
+input[type="text"]:hover,
+input[type="password"]:hover,
+input[type="number"]:hover {
+    border-color: var(--muted);
+}
+
+input[type="submit"] {
+    padding: 0.65rem 1.4rem;
+    background-color: var(--ink);
+    color: var(--sheet);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    border: 1px solid var(--ink);
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: #142e36;
+}
+
+:focus-visible {
+    outline: 3px solid var(--seal);
+    outline-offset: 2px;
+}
+
+/* ---------- Tables ---------- */
+
+table {
+    width: 100%;
+    margin: 1rem 0 1.5rem;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+th {
+    padding: 0.5rem 0.75rem;
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-align: left;
+    border-bottom: 2px solid var(--ink);
+}
+
+td {
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid #dde5e2;
+}
+
+/* Money and share columns line up on the right; the company list stays left. */
+table:not(.matches) th:not(:first-child),
+table:not(.matches) td:not(:first-child) {
+    text-align: right;
+}
+
+td:first-child {
+    font-weight: 600;
+}
+
+@media (max-width: 36rem) {
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    th,
+    td {
+        padding-left: 0.4rem;
+        padding-right: 0.4rem;
+    }
+}
+
+/* ---------- Messages and gain / loss ---------- */
+
+.error {
+    padding: 0.75rem 1rem;
+    background-color: #fbeceb;
+    color: var(--loss);
+    font-size: 0.9375rem;
+    border-left: 4px solid var(--loss);
+}
+
+.gain {
+    color: var(--gain);
+    font-weight: 600;
+}
+
+.loss {
+    color: var(--loss);
+    font-weight: 600;
+}

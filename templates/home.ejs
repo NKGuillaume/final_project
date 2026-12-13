@@ -6,21 +6,23 @@
             <p class="error"><%= error %></p>
         <% } %>
 
-        <section>
-            <h2>Create Portfolio</h2>
-            <form action="/portfolio/create" method="post">
-                <label>Username: <input type="text" name="username" required></label>
-                <label>Password: <input type="password" name="password" required></label>
-                <input type="submit" value="Create Portfolio">
-            </form>
-        </section>
+        <div class="forms">
+            <section>
+                <h2>Create Portfolio</h2>
+                <form action="/portfolio/create" method="post">
+                    <label>Username: <input type="text" name="username" required></label>
+                    <label>Password: <input type="password" name="password" required></label>
+                    <input type="submit" value="Create Portfolio">
+                </form>
+            </section>
 
-        <section>
-            <h2>Log In</h2>
-            <form action="/portfolio/login" method="post">
-                <label>Username: <input type="text" name="username" required></label>
-                <label>Password: <input type="password" name="password" required></label>
-                <input type="submit" value="Log In">
-            </form>
-        </section>
+            <section>
+                <h2>Log In</h2>
+                <form action="/portfolio/login" method="post">
+                    <label>Username: <input type="text" name="username" required></label>
+                    <label>Password: <input type="password" name="password" required></label>
+                    <input type="submit" value="Log In">
+                </form>
+            </section>
+        </div>
 <%- include('partials/footer') %>

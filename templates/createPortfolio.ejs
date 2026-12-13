@@ -6,7 +6,7 @@
             <p class="error"><%= error %></p>
         <% } %>
         <% if (matches.length > 0) { %>
-            <table>
+            <table class="matches">
                 <tr><th>Ticker</th><th>Company</th></tr>
                 <% matches.forEach(match => { %>
                     <tr><td><%= match.symbol %></td><td><%= match.name %></td></tr>
