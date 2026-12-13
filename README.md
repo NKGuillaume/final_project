@@ -1,8 +1,6 @@
-# CMSC335 Final Project: Stock Portfolio
+CMSC335 Final Project: Stock Portfolio
 
 Sign up with $1,000, buy stocks at today's prices (from Yahoo Finance), and log in later to see your gain or loss.
-
-## How to start the server
 
 You need **Node.js 22 or newer** (check with `node -v`) and a MongoDB Atlas connection string.
 
@@ -33,9 +31,10 @@ You need **Node.js 22 or newer** (check with `node -v`) and a MongoDB Atlas conn
    Web server started and running at http://localhost:3000
    ```
 
-5. Open http://localhost:3000 in your browser.
 
-6. To stop the server, press `Ctrl + C` in the terminal.
+
+Render Link: https://final-project-tm6a.onrender.com/
+
 
 ## If it does not start
 
