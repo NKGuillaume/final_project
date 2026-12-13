@@ -30,7 +30,7 @@
 | `express.Router()` | `routes/portfolio.js` holds the sign-up, buy and log-in endpoints, mounted at `/portfolio` |
 | MongoDB through Mongoose | `models/User.js` defines the Mongoose schema; `routes/portfolio.js` saves and reads users and their stocks with it |
 | Forms | Create Portfolio, Log In and Buy forms in `templates/home.ejs` and `templates/createPortfolio.ejs` |
-| CSS file with a Google font | `public/css/style.css` uses `background-color`, `color` and `font-size`, and loads Spectral and Public Sans from Google Fonts |
+| CSS file with a Google font | `public/css/style.css` uses `background-color`, `color` and `font-size`, and loads Public Sans from Google Fonts |
 | API | `routes/portfolio.js` gets live prices and company search results from Yahoo Finance |
 | Deployed online | Render, link above |
 
