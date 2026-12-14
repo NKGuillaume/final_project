@@ -13,3 +13,14 @@
 **Contact Email:** TODO: your terpmail address
 
 **Deployed App Link:** https://final-project-tm6a.onrender.com/
+
+__________________________________________________________________________________________________________
+
+
+Submission
+PLEASE, ONLY ONE SUBMISSION PER GROUP.
+Remove the node_modules folder from your application. Make sure we can recreate this folder when executing npm install.
+Make sure the README.md file described above is part of the project. It should appear in the main directory of your application.
+Upload a zip file with your work using the submit server entry "Final Exam Project."
+Make sure that after uploading your work, you download the work and verify you are not missing any files. If you are missing any files, you will be penalized -12 pts.
+We will only grade the last submission you provide.
