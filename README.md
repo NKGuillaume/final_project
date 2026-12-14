@@ -2,7 +2,7 @@
 
 **Submitted by:** Brook Dawit (directory id: 120933301)
 
-**Group Members:** TODO: list each member as Name (directory id), or delete this line if you worked alone
+**Group Members:** TODO: Syed Naqvi (directory id: 120352263)
 
 **App Description:** Users sign up with $1,000 in play money, buy real stocks and ETFs at today's market prices, and log in later to see how much each holding and the whole portfolio has gained or lost.
 
