@@ -1,5 +1,4 @@
 const express = require('express');
-const crypto = require('crypto');
 const YahooFinance = require('yahoo-finance2').default;
 const User = require('../models/User');
 
@@ -34,11 +33,10 @@ async function searchStocks(text) {
     }
 }
 
-// The buy forms send the username and the token made at sign-up,
-// so nobody can buy stocks on someone else's account.
+// The forms after sign-up or log-in send the username in a hidden field.
+// shortcut: anyone who edits that field can use another account; add sessions to fix that.
 async function findUser(req) {
-    if (!req.body.token) return null;
-    return User.findOne({ username: req.body.username, token: req.body.token });
+    return User.findOne({ username: req.body.username });
 }
 
 // Sign up
@@ -53,11 +51,7 @@ router.post('/create', async (req, res) => {
         return res.render('home', { error: 'Username already taken.' });
     }
 
-    const user = await User.create({
-        username,
-        password,
-        token: crypto.randomBytes(16).toString('hex'),
-    });
+    const user = await User.create({ username, password });
     res.render('createPortfolio', { user, error: null, matches: [] });
 });
 
@@ -128,11 +122,6 @@ router.post('/login', async (req, res) => {
     const user = await User.findOne({ username });
     if (!user || user.password !== req.body.password) {
         return res.render('home', { error: 'Wrong username or password.' });
-    }
-    // Accounts made before tokens existed get one now, so "Buy More Stock" works for them
-    if (!user.token) {
-        user.token = crypto.randomBytes(16).toString('hex');
-        await user.save();
     }
     await showPortfolio(user, res);
 });

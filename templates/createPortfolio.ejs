@@ -11,7 +11,6 @@
             <h2>Buying <%= selected.symbol %> (<%= selected.name %>) at $<%= selected.price.toFixed(2) %> a share</h2>
             <form action="/portfolio/buy" method="post">
                 <input type="hidden" name="username" value="<%= user.username %>">
-                <input type="hidden" name="token" value="<%= user.token %>">
                 <input type="hidden" name="symbol" value="<%= selected.symbol %>">
                 <input type="hidden" name="name" value="<%= selected.name %>">
                 <label>Number of shares: <input type="number" name="shares" min="0.01" step="0.01" required autofocus></label>
@@ -31,7 +30,6 @@
                         <td>
                             <form action="/portfolio/search" method="post">
                                 <input type="hidden" name="username" value="<%= user.username %>">
-                                <input type="hidden" name="token" value="<%= user.token %>">
                                 <input type="hidden" name="symbol" value="<%= match.symbol %>">
                                 <input type="submit" value="<%= match.symbol %>">
                             </form>
@@ -45,7 +43,6 @@
         <!-- Step 1: search by company name or ticker -->
         <form action="/portfolio/search" method="post">
             <input type="hidden" name="username" value="<%= user.username %>">
-            <input type="hidden" name="token" value="<%= user.token %>">
             <label>Company name or ticker: <input type="text" name="symbol" required></label>
             <input type="submit" value="Search">
         </form>

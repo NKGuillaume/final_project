@@ -20,13 +20,11 @@
 
         <form action="/portfolio/buyMore" method="post">
             <input type="hidden" name="username" value="<%= user.username %>">
-            <input type="hidden" name="token" value="<%= user.token %>">
             <input type="submit" value="Buy Another Stock">
         </form>
 
         <form action="/portfolio/view" method="post">
             <input type="hidden" name="username" value="<%= user.username %>">
-            <input type="hidden" name="token" value="<%= user.token %>">
             <input type="submit" value="View My Portfolio">
         </form>
 <%- include('partials/footer') %>
