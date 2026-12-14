@@ -32,4 +32,10 @@
         <p><strong>Overall gain / loss:</strong>
             <span class="<%= sign(gain) %>"><%= gain < 0 ? "-" : "" %>$<%= Math.abs(gain).toFixed(2) %> (<%= gainPercent.toFixed(2) %>%)</span></p>
         <p><strong>Cash left over:</strong> $<%= user.cash.toFixed(2) %></p>
+
+        <form action="/portfolio/buyMore" method="post">
+            <input type="hidden" name="username" value="<%= user.username %>">
+            <input type="hidden" name="token" value="<%= user.token %>">
+            <input type="submit" value="Buy More Stock">
+        </form>
 <%- include('partials/footer') %>

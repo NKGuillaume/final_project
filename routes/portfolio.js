@@ -104,7 +104,22 @@ router.post('/login', async (req, res) => {
     if (!user || user.password !== req.body.password) {
         return res.render('home', { error: 'Wrong username or password.' });
     }
+    // Accounts made before tokens existed get one now, so "Buy More Stock" works for them
+    if (!user.token) {
+        user.token = crypto.randomBytes(16).toString('hex');
+        await user.save();
+    }
+    await showPortfolio(user, res);
+});
 
+// From the confirmation page to the portfolio page, without typing the password again
+router.post('/view', async (req, res) => {
+    const user = await findUser(req);
+    if (!user) return res.redirect('/');
+    await showPortfolio(user, res);
+});
+
+async function showPortfolio(user, res) {
     let invested = 0;
     let value = 0;
     let missingPrices = false;
@@ -131,6 +146,6 @@ router.post('/login', async (req, res) => {
     const gainPercent = invested > 0 ? (gain / invested) * 100 : 0;
 
     res.render('viewPortfolio', { user, rows, invested, value, gain, gainPercent, missingPrices });
-});
+}
 
 module.exports = router;
