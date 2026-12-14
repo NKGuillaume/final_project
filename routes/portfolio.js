@@ -9,21 +9,26 @@ const yahooFinance = new YahooFinance({ suppressNotices: ['yahooSurvey'] });
 // Today's price of a stock from Yahoo Finance, or null if it can't be found.
 async function getPrice(symbol) {
     try {
-        const quote = await yahooFinance.quote(symbol);
-        return quote?.regularMarketPrice ?? null;
+        // chart() instead of quote(): quote() needs a Yahoo "crumb" that Yahoo refuses (429) from Render's servers
+        const chart = await yahooFinance.chart(symbol, { period1: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000), interval: '1d' });
+        return chart.meta.regularMarketPrice ?? null;
     } catch (err) {
         console.error(`Price lookup failed for ${symbol}:`, err.message);
         return null;
     }
 }
 
-// Stocks whose name matches the text, for example "apple" finds AAPL.
+// Stocks whose ticker or company name contains the text, for example "goo" finds GOOG and GT (Goodyear).
 async function searchStocks(text) {
     try {
-        const result = await yahooFinance.search(text, { newsCount: 0 });
-        return result.quotes
+        const result = await yahooFinance.search(text, { newsCount: 0, quotesCount: 20 });
+        const stocks = result.quotes
             .filter(q => q.quoteType === 'EQUITY' || q.quoteType === 'ETF')
             .map(q => ({ symbol: q.symbol, name: q.longname || q.shortname || q.symbol }));
+        // Yahoo also returns loose matches; keep the ones that really contain the text, if any do.
+        const lower = text.toLowerCase();
+        const containing = stocks.filter(s => s.symbol.toLowerCase().includes(lower) || s.name.toLowerCase().includes(lower));
+        return containing.length > 0 ? containing : stocks;
     } catch (err) {
         return [];
     }
@@ -63,32 +68,52 @@ router.post('/buyMore', async (req, res) => {
     res.render('createPortfolio', { user, error: null, matches: [] });
 });
 
-// Buy a stock
-router.post('/buy', async (req, res) => {
+// Step 1 and 2: search by name or ticker. Picking a company from the list sends its exact ticker back here.
+router.post('/search', async (req, res) => {
     const user = await findUser(req);
     if (!user) return res.redirect('/');
 
     const input = (req.body.symbol || '').trim();
     const symbol = input.toUpperCase();
-    const shares = Number(req.body.shares);
-    if (!(shares > 0)) {
-        return res.render('createPortfolio', { user, error: 'Enter a number of shares greater than 0.', matches: [] });
+    const matches = await searchStocks(input);
+    const exact = matches.find(m => m.symbol === symbol);
+
+    if (!exact && matches.length > 0) {
+        return res.render('createPortfolio', { user, error: null, matches, input });
     }
+
+    // An exact ticker (or one Yahoo's search missed): ask for the number of shares
+    const price = await getPrice(symbol);
+    if (price === null) {
+        return res.render('createPortfolio', { user, error: `No company or ticker found for "${input}".`, matches: [] });
+    }
+    const selected = { symbol, name: exact ? exact.name : symbol, price };
+    res.render('createPortfolio', { user, error: null, matches: [], selected });
+});
+
+// Step 3: buy the picked stock
+router.post('/buy', async (req, res) => {
+    const user = await findUser(req);
+    if (!user) return res.redirect('/');
+
+    const symbol = (req.body.symbol || '').trim().toUpperCase();
+    const shares = Number(req.body.shares);
 
     const price = await getPrice(symbol);
     if (price === null) {
-        // Maybe they typed a company name, so suggest tickers
-        const matches = await searchStocks(input);
-        const error = matches.length > 0
-            ? `"${input}" is not a ticker. Did you mean one of these?`
-            : `Could not find a price for "${symbol}". Check the ticker symbol.`;
-        return res.render('createPortfolio', { user, error, matches });
+        return res.render('createPortfolio', { user, error: `Could not find a price for "${symbol}". Search again.`, matches: [] });
+    }
+    // Keep the picked stock on screen so they can fix the number of shares
+    const selected = { symbol, name: req.body.name || symbol, price };
+
+    if (!(shares > 0)) {
+        return res.render('createPortfolio', { user, error: 'Enter a number of shares greater than 0.', matches: [], selected });
     }
 
     const cost = shares * price;
     if (cost > user.cash) {
         const error = `Not enough cash: ${shares} shares of ${symbol} cost $${cost.toFixed(2)} but you have $${user.cash.toFixed(2)}.`;
-        return res.render('createPortfolio', { user, error, matches: [] });
+        return res.render('createPortfolio', { user, error, matches: [], selected });
     }
 
     user.cash -= cost;
