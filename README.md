@@ -2,7 +2,7 @@
 
 **Submitted by:** Brook Dawit (directory id: 120933301)
 
-**Group Members:** TODO: Syed Naqvi (directory id: 120352263), Guillaume Nanfack (directory: ....)
+**Group Members:** TODO: Syed Naqvi (directory id: 120352263), Guillaume Nanfack Kengni (directory: 120874796)
 
 Video Link: https://youtu.be/Zp5gJDz_JSI?si=yzZ4A_mCv3LoNFhA 
 
