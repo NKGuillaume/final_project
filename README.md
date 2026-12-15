@@ -4,7 +4,7 @@
 
 **Group Members:** TODO: Syed Naqvi (directory id: 120352263), Guillaume Nanfack (directory: ....)
 
-Video Link:https://youtu.be/Zp5gJDz_JSI?si=yzZ4A_mCv3LoNFhA 
+Video Link: https://youtu.be/Zp5gJDz_JSI?si=yzZ4A_mCv3LoNFhA 
 
 **App Description:** Users sign up with $1,000 in play money, buy real stocks and ETFs at today's market prices, and log in later to see how much each holding and the whole portfolio has gained or lost.
 
